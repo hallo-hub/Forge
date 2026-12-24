@@ -5,7 +5,8 @@ from PySide6.QtWidgets import QApplication
 from .core.config import Config, default_dir
 from .core.log import setup_logging
 from .core.module import Context, ModuleRegistry
-from .modules.dashboard import DashboardModule
+from .core.extensions import load_extensions
+from .modules import ALL_MODULES
 from .ui.main_window import MainWindow
 
 
@@ -14,7 +15,10 @@ def main() -> int:
     config = Config(default_dir() / "config.json")
     logger = setup_logging(default_dir(), config.get("log_level"))
     registry = ModuleRegistry()
-    registry.register(DashboardModule())
+    for module in ALL_MODULES:
+        registry.register(module())
+    if config.get("extensions_enabled") is True:
+        load_extensions(default_dir() / "extensions", registry, logger)
     window = MainWindow(registry, Context(config, logger))
     window.show()
     return app.exec()

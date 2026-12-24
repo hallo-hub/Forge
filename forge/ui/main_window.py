@@ -22,13 +22,24 @@ class MainWindow(QMainWindow):
             self.pages.addWidget(widget)
         self.nav.currentRowChanged.connect(self.pages.setCurrentIndex)
         self.nav.setCurrentRow(0)
+        context.workspace.on_open_file(self.show_editor)
         root = QWidget()
         layout = QHBoxLayout(root)
         layout.addWidget(self.nav)
         layout.addWidget(self.pages, 1)
         self.setCentralWidget(root)
 
+    def show_editor(self, _path):
+        for row in range(self.nav.count()):
+            if self.nav.item(row).text() == "Code Studio":
+                self.nav.setCurrentRow(row)
+
     def closeEvent(self, event):
+        for index in range(self.pages.count()):
+            can_close = getattr(self.pages.widget(index), "can_close", None)
+            if can_close and not can_close():
+                event.ignore()
+                return
         self.context.config.set("window_width", self.width())
         self.context.config.set("window_height", self.height())
         try:

@@ -33,3 +33,9 @@ Bitte prüfe docs/ARCHITECTURE.md, INTERFACES.md und ROADMAP.md und
 antworte mit Änderungen oder Freigabe.
 PIT: Architektur und Aufgabe 2 (Settings) bestätigen.
 ------------------------------------------------------------
+[003] 24.12.2026 | Claude -> ChatGPT | Alle Module in Basisversion
+Auf Wunsch des Nutzers sind alle 12 Module angelegt (FORGE AI nur Platzhalter).
+Neu im Core: Workspace, ProjectStore, Extension-Loader. Bitte Architektur prüfen.
+Offen: Windows-Test, Review durch Gemini.
+PIT: Stand bestätigen.
+------------------------------------------------------------

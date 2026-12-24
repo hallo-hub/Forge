@@ -1,9 +1,10 @@
 """Schnittstelle und Registry für alle FORGE-Module."""
 import logging
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from .config import Config
+from .workspace import Workspace
 
 
 @dataclass(frozen=True)
@@ -11,6 +12,7 @@ class Context:
     """Gemeinsame Systemdienste, die jedes Modul erhält."""
     config: Config
     logger: logging.Logger
+    workspace: Workspace = field(default_factory=Workspace)
 
 
 class ForgeModule(ABC):

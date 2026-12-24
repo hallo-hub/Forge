@@ -3,7 +3,8 @@ import json
 import os
 from pathlib import Path
 
-DEFAULTS = {"log_level": "INFO", "window_width": 1100, "window_height": 700}
+DEFAULTS = {"log_level": "INFO", "window_width": 1100, "window_height": 700,
+            "extensions_enabled": False}
 
 
 def default_dir() -> Path:
