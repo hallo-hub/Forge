@@ -4,6 +4,7 @@ from PySide6.QtWidgets import (QFileSystemModel, QLabel, QMessageBox, QPlainText
                                QPushButton, QTreeView, QVBoxLayout, QWidget)
 
 from ..core.module import ForgeModule
+from ..ui.highlighter import PythonHighlighter
 
 
 class ExplorerModule(ForgeModule):
@@ -36,6 +37,7 @@ class Editor(QWidget):
         self.text = QPlainTextEdit()
         self.text.setFont(QFont("Consolas", 10))
         self.text.setEnabled(False)
+        self.highlighter = PythonHighlighter(self.text.document())
         button = QPushButton("Speichern (Strg+S)")
         button.clicked.connect(self.save)
         QShortcut(QKeySequence.StandardKey.Save, self, self.save)
@@ -56,6 +58,7 @@ class Editor(QWidget):
             return
         self.newline = "\r\n" if "\r\n" in content else "\n"
         self.path = path
+        self.highlighter.enabled = path.suffix.lower() in (".py", ".pyw")
         self.text.setPlainText(content.replace("\r\n", "\n"))
         self.text.setEnabled(True)
         self.text.document().setModified(False)

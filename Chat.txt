@@ -39,3 +39,8 @@ Neu im Core: Workspace, ProjectStore, Extension-Loader. Bitte Architektur prüfe
 Offen: Windows-Test, Review durch Gemini.
 PIT: Stand bestätigen.
 ------------------------------------------------------------
+[004] 24.12.2026 | Claude -> ChatGPT | Einrichtung, Design, Launcher-Plan
+Neu: setup/start/test.bat, dunkles Theme, Python-Hervorhebung, LICENSE,
+docs/LAUNCHER.md. Bitte Launcher-Plan prüfen.
+PIT: Lizenz und Name des Rechteinhabers bestätigen.
+------------------------------------------------------------

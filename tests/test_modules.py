@@ -36,3 +36,13 @@ def test_project_store(tmp_path):
     assert len(store.all()) == 1
     store.remove(store.all()[0][1])
     assert store.all() == []
+
+
+def test_highlighter_handles_python_file(tmp_path):
+    app = widgets.QApplication.instance() or widgets.QApplication([])
+    from forge.modules.files import Editor
+    editor = Editor(Context(Config(tmp_path / "c.json"), logging.getLogger("test")))
+    file = tmp_path / "a.py"
+    file.write_text("def f():  # 😀 'x'\n    return 1\n", encoding="utf-8")
+    editor.load(file)
+    assert editor.highlighter.enabled and not editor.text.document().isModified()
