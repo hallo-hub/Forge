@@ -8,3 +8,17 @@ Requirements stecken in der Executable, Nutzer brauchen kein Python zum Starten.
 
 Grenzen: Erkennt veränderte Dateien. Verhindert weder Kopieren noch Weitergabe,
 und ein veränderter Launcher kann die Prüfung entfernen.
+
+## Button "Bug melden"
+Formular im Launcher:
+- Titel (Pflicht)
+- Beschreibung (Pflicht)
+- Schritte zum Nachstellen (Pflicht)
+- Erwartetes und tatsächliches Verhalten
+- Betroffener Bereich (Launcher oder Modul), Schweregrad
+- Automatisch ausgefüllt: FORGE-Version, Windows-Version
+- Optional: Log-Auszug (vorher anzeigen und bearbeiten lassen)
+
+Versand: öffnet im Browser ein vorausgefülltes GitHub-Issue, der Nutzer sendet selbst ab.
+Kein Token im Launcher. Issues sind öffentlich, darauf im Formular hinweisen.
+Screenshots zieht man direkt ins Issue.
