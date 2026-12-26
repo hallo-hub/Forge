@@ -22,3 +22,10 @@ Formular im Launcher:
 Versand: öffnet im Browser ein vorausgefülltes GitHub-Issue, der Nutzer sendet selbst ab.
 Kein Token im Launcher. Issues sind öffentlich, darauf im Formular hinweisen.
 Screenshots zieht man direkt ins Issue.
+
+## Download und Oberfläche
+- Im Download liegt ganz oben gut sichtbar eine Datei namens "Launcher" (Launcher.exe) mit FORGE-Logo.
+- Der Launcher ist die einzige Anlaufstelle: Installieren, Starten, Aktualisieren,
+  Testen, Reparieren, Integritätsprüfung, Bug melden, Version und Lizenz anzeigen.
+- Alle übrigen Dateien liegen in Unterordnern.
+- Logo wird noch erstellt (PNG und ICO).
