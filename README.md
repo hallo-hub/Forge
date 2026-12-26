@@ -1,7 +1,7 @@
 # FORGE
 Build. Create. Develop. – modulare Windows-Entwicklungsumgebung (Python, PySide6).
 
-Windows: einmal `setup.bat`, danach `start.bat` (Tests: `test.bat`).
+Windows: Python 3.10+ installieren, dann `Launcher.pyw` doppelklicken.
 
 Manuell (Python 3.10+):
 
